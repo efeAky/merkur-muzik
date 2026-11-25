@@ -67,12 +67,37 @@ export function KvkkContent() {
           3. Kişisel Verilerin Aktarılması
         </h4>
         <p className="mt-2">
-          Kişisel verileriniz, yukarıda belirtilen amaçların
-          gerçekleştirilmesi doğrultusunda ve KVKK&rsquo;nın 8. maddesine
-          uygun olarak; yasal yükümlülüklerimizi yerine getirebilmek amacıyla
-          yalnızca yetkili kamu kurum ve kuruluşlarına (MEB vb.) hukuki
-          zorunluluklar dahilinde aktarılabilecektir. Verileriniz yurt dışına
-          veya üçüncü taraf reklam/analiz şirketlerine aktarılmamaktadır.
+          Kişisel verileriniz, yukarıda belirtilen amaçlarla ve KVKK&rsquo;nın
+          8. ve 9. maddelerine uygun olarak aşağıdaki alıcılara
+          aktarılabilmektedir:
+        </p>
+        <ul className="mt-2 list-disc space-y-2 pl-5">
+          <li>
+            <span className="font-semibold text-black">
+              Yetkili kamu kurum ve kuruluşları
+            </span>{" "}
+            (T.C. Millî Eğitim Bakanlığı): yasal yükümlülüklerimizin yerine
+            getirilmesi amacıyla.
+          </li>
+          <li>
+            <span className="font-semibold text-black">
+              Barındırma hizmeti sağlayıcımız Vercel Inc.:
+            </span>{" "}
+            Web sitemizin çalışabilmesi için ziyaretiniz sırasında oluşan IP
+            adresi ve bağlantı kayıtları, sunucuları yurt dışında (ağırlıklı
+            olarak ABD&rsquo;de) bulunan bu hizmet sağlayıcı tarafından
+            işlenmektedir.
+          </li>
+          <li>
+            <span className="font-semibold text-black">Instagram (Meta):</span>{" "}
+            Bizimle Instagram üzerinden iletişime geçmeniz hâlinde
+            mesajlarınız, Meta&rsquo;nın yurt dışındaki sunucularında
+            işlenmektedir.
+          </li>
+        </ul>
+        <p className="mt-2">
+          Kişisel verileriniz reklam veya analiz amacıyla üçüncü taraflara
+          aktarılmamaktadır.
         </p>
       </div>
 
@@ -97,11 +122,42 @@ export function KvkkContent() {
           5. KVKK&rsquo;nın 11. Maddesi Kapsamındaki Haklarınız
         </h4>
         <p className="mt-2">
-          Kanun uyarınca Kurumumuza başvurarak; verilerinizin işlenip
-          işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını
-          ve buna uygun kullanılıp kullanılmadığını öğrenme, yurt içinde
-          aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse
-          düzeltilmesini isteme, silinmesini veya yok edilmesini talep etme
+          KVKK&rsquo;nın 11. maddesi uyarınca Kurumumuza başvurarak:
+        </p>
+        <ul className="mt-2 list-disc space-y-2 pl-5">
+          <li>Kişisel verinizin işlenip işlenmediğini öğrenme,</li>
+          <li>Kişisel verileriniz işlenmişse buna ilişkin bilgi talep etme,</li>
+          <li>
+            Kişisel verilerinizin işlenme amacını ve bunların amacına uygun
+            kullanılıp kullanılmadığını öğrenme,
+          </li>
+          <li>
+            Yurt içinde veya yurt dışında kişisel verilerinizin aktarıldığı
+            üçüncü kişileri bilme,
+          </li>
+          <li>
+            Kişisel verilerinizin eksik veya yanlış işlenmiş olması hâlinde
+            bunların düzeltilmesini isteme,
+          </li>
+          <li>
+            KVKK&rsquo;nın 7. maddesinde öngörülen şartlar çerçevesinde
+            kişisel verilerinizin silinmesini veya yok edilmesini isteme,
+          </li>
+          <li>
+            Düzeltme, silme veya yok etme işlemlerinin, kişisel verilerinizin
+            aktarıldığı üçüncü kişilere bildirilmesini isteme,
+          </li>
+          <li>
+            İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz
+            edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz
+            etme,
+          </li>
+          <li>
+            Kişisel verilerinizin kanuna aykırı olarak işlenmesi sebebiyle
+            zarara uğramanız hâlinde zararın giderilmesini talep etme
+          </li>
+        </ul>
+        <p className="mt-2">
           haklarına sahipsiniz. Haklarınızı kullanmak için yukarıda belirtilen
           açık adresimize yazılı olarak başvurabilirsiniz.
         </p>

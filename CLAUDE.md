@@ -20,6 +20,7 @@ This project does **not** use a `src/` directory — `app/`, `components/`, etc.
 
 ```
 app/                    # single route — page.tsx (renders all sections), layout.tsx
+  fonts/                # self-hosted Material Symbols subset (only the icons in use), loaded via next/font/local
 components/
   Header.tsx            # nav with anchor links to sections
   Footer.tsx
@@ -42,6 +43,7 @@ Update this section whenever the real structure changes — it should reflect re
 - Only declare a local `interface ComponentNameProps {}` when the component actually takes props, and type the ones it takes — an empty interface allows any non-nullish value and triggers the `@typescript-eslint/no-empty-object-type` lint warning, so prop-less components should just be `export function ComponentName() {}` with no props parameter
 - `'use client'` only on components that actually need it (interactivity, future animation hooks, form state) — Server Components stay the default everywhere else
 - Content/data (e.g. course listings) lives in typed objects under `data/` — never hardcoded inline inside a component
+- Fonts and images are self-hosted (`next/font` or `public/`) — no external CDN/URL assets (Google Fonts `<link>`, remote textures, hotlinked images), since each one sends visitor IPs abroad (KVKK). Adding a new Material Symbols icon means re-downloading the subset in `app/fonts/` (see the comment in `app/layout.tsx`)
 
 ## Responsiveness
 
