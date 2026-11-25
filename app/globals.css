@@ -53,25 +53,6 @@ body {
   overflow-x: hidden;
 }
 
-.grain-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.03;
-  /* İnce dikey çizgi dokusu — harici görsel yerine saf CSS (KVKK) */
-  background-image: repeating-linear-gradient(
-    90deg,
-    #000 0,
-    #000 1px,
-    transparent 1px,
-    transparent 6px
-  );
-}
-
 /* Temel ikon stilleri (Google Fonts CSS'inin sağladıklarının yerel karşılığı) */
 .material-symbols-outlined {
   font-family: var(--font-material-symbols);

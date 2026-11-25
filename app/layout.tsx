@@ -52,7 +52,6 @@ export default function RootLayout({
       className={`scroll-smooth snap-y snap-proximity ${libreCaslonText.variable} ${hankenGrotesk.variable} ${materialSymbols.variable}`}
     >
       <body className="font-body">
-        <div className="grain-overlay" />
         <PrivacyModalProvider>
           {children}
           {/* <CookieConsentBanner /> */}
