@@ -8,7 +8,7 @@ export function PrivacyPolicyContent() {
       <p>
         Bu Gizlilik ve Çerez Politikası, Merkür Müzik Akademisi olarak
         işlettiğimiz web sitemizi ziyaret eden kullanıcıların gizliliğini
-        korumak ve sitedeki temel çerez kullanımına ilişkin sizleri
+        korumak ve sitemizin çerez kullanımına ilişkin sizleri
         bilgilendirmek amacıyla hazırlanmıştır.
       </p>
 
@@ -36,24 +36,24 @@ export function PrivacyPolicyContent() {
 
       <div>
         <h4 className="font-semibold text-black">
-          3. Sitemizde Kullanılan Çerez Türleri
+          3. Sitemizde Çerez Kullanımı
         </h4>
-        <ul className="mt-2 list-disc space-y-2 pl-5">
-          <li>
-            <span className="font-semibold text-black">
-              Zorunlu Çerezler:
-            </span>{" "}
-            Web sitemizin teknik olarak doğru bir şekilde çalışması, sayfa
-            geçişlerinin sağlanması ve güvenliğinin korunması için zorunlu
-            olan teknik çerezlerdir.
-          </li>
-          <li>
-            Sitemizde kullanıcıların internetteki hareketlerini takip eden,
-            profil çıkaran veya reklam/pazarlama amacıyla kullanılan hiçbir
-            analitik veya takip çerezi (Google Analytics, Facebook Pixel vb.)
-            kullanılmamaktadır.
-          </li>
-        </ul>
+        <p className="mt-2">
+          Sitemiz, cihazınıza herhangi bir çerez yerleştirmemektedir. Zorunlu,
+          analitik, reklam veya pazarlama amaçlı hiçbir çerez kullanılmamakta;
+          tarayıcınızın depolama alanlarına (ör. localStorage) da veri
+          kaydedilmemektedir.
+        </p>
+        <p className="mt-2">
+          Sitemizde kullanıcıların internetteki hareketlerini takip eden veya
+          profil çıkaran analitik ya da takip araçları (Google Analytics,
+          Facebook Pixel vb.) kullanılmamaktadır.
+        </p>
+        <p className="mt-2">
+          İleride çerez kullanılmaya başlanması hâlinde bu politika
+          güncellenecek ve mevzuatın gerektirdiği durumlarda onayınız
+          alınacaktır.
+        </p>
       </div>
 
       <div>
@@ -61,11 +61,11 @@ export function PrivacyPolicyContent() {
           4. Çerezleri Nasıl Kontrol Edebilir veya Silebilirsiniz?
         </h4>
         <p className="mt-2">
-          Tarayıcınızın (Google Chrome, Safari, Mozilla Firefox vb.) ayarlar
-          bölümünden tüm çerezleri tamamen engelleyebilir veya mevcut
-          çerezleri silebilirsiniz. Ancak zorunlu çerezleri engellemeniz
-          halinde, web sitesinin bazı temel fonksiyonları kararsız
-          çalışabilir.
+          Sitemiz çerez kullanmadığından herhangi bir ayar yapmanız
+          gerekmemektedir. Yine de tarayıcınızın (Google Chrome, Safari,
+          Mozilla Firefox vb.) ayarlar bölümünden diğer sitelerin çerezlerini
+          dilediğiniz zaman engelleyebilir veya silebilirsiniz; bu, sitemizin
+          çalışmasını etkilemez.
         </p>
       </div>
 

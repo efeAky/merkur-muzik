@@ -4,7 +4,9 @@ import localFont from "next/font/local";
 import { PrivacyModalProvider } from "@/components/PrivacyModalContext";
 // Google Analytics kullanılmadığı için şu an devre dışı - tekrar
 // etkinleştirmek için bu importu ve aşağıdaki <CookieConsentBanner />
-// kullanımını geri açın.
+// kullanımını geri açın. Banner tercihi localStorage'a yazar; açılırsa
+// Gizlilik ve Çerez Politikası'ndaki "çerez kullanılmamaktadır" ifadesi de
+// güncellenmelidir (components/legal/PrivacyPolicyContent.tsx).
 // import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import "./globals.css";
 
