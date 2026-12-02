@@ -1,0 +1,42 @@
+# Apache / LiteSpeed settings for the static export (out/) on shared hosting.
+# Copied to out/ by `npm run build`. Ignored by `next dev` and by Vercel.
+#
+# The export writes each article twice: piyano-dersi-cekmekoy.html (the page)
+# and a piyano-dersi-cekmekoy/ folder (Next's client navigation data). Apache
+# would treat /piyano-dersi-cekmekoy as that folder (redirect to a trailing
+# slash, then 403), so the folder must never win over the .html file.
+
+Options -Indexes
+DirectoryIndex index.html
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # merkursanat.com -> https://www.merkursanat.com (canonical origin, lib/site.ts)
+  RewriteCond %{HTTP_HOST} ^merkursanat\.com$ [NC]
+  RewriteRule ^ https://www.merkursanat.com%{REQUEST_URI} [L,R=301]
+
+  # http://www -> https://www. Only for the real domain, so the host's
+  # temporary preview URL still works before the DNS switch.
+  RewriteCond %{HTTP_HOST} ^www\.merkursanat\.com$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://www.merkursanat.com%{REQUEST_URI} [L,R=301]
+
+  # /piyano-dersi-cekmekoy/ -> /piyano-dersi-cekmekoy (canonical has no slash)
+  RewriteCond %{REQUEST_URI} ^/(.+)/$
+  RewriteCond %{DOCUMENT_ROOT}/%1.html -f
+  RewriteRule ^ /%1 [L,R=301]
+
+  # Extensionless URLs: /piyano-dersi-cekmekoy serves piyano-dersi-cekmekoy.html,
+  # even though a folder with the same name exists.
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

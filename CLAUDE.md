@@ -12,7 +12,9 @@ A front-end website for a music institution, built with Next.js (App Router) and
 - Styling: Tailwind CSS v4 — no `tailwind.config.js`; theme tokens (colors, fonts) are defined via `@theme` in `app/globals.css`
 - Animation: GSAP
 - Package manager: npm
-- Deployment: Vercel, domain: merkursanat.com
+- Deployment: static HTML export (`output: "export"` in `next.config.ts`) → `out/`, uploaded to Turkey-located shared hosting (Daha.net, Apache/LiteSpeed) so visitor IPs stay in Türkiye (KVKK). Domain: merkursanat.com. Until the DNS switch the live site is still served by Vercel.
+  - No Node server in production: no API routes, middleware, ISR, server actions, `next start` or Next image optimization (`images.unoptimized`, so files in `public/images/` are served as-is — keep them reasonably sized). Every route must prerender at build time; metadata routes like `sitemap.ts` need `export const dynamic = "force-static"`.
+  - `public/.htaccess` (copied into `out/`) handles https + www redirects, extensionless article URLs (`/piyano-dersi-cekmekoy` → `.html`) and the 404 page
 
 ## Folder Structure
 
@@ -34,6 +36,7 @@ components/
 data/                   # typed content — courses.ts, articles.ts, localBusiness.ts (JSON-LD), etc.
 lib/                    # utils, shared helpers — site.ts holds the canonical origin (https://www.merkursanat.com)
 public/
+  .htaccess               # Apache/LiteSpeed rules for the static export on the Turkish host
   images/                 # site imagery, logos, icons
 docs/
   gorsel-kaynaklari.md    # source, license and edits for every image in public/images/
@@ -85,7 +88,7 @@ None yet — this is a static front end for now. If a contact form or any API in
 ## Commands
 
 - Dev: `npm run dev`
-- Build: `npm run build`
+- Build: `npm run build` (writes the static site to `out/`; upload the contents of `out/`, including the hidden `.htaccess`)
 - Lint: `npm run lint`
 
 ## Team Rules
