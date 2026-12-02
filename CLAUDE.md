@@ -35,6 +35,8 @@ data/                   # typed content — courses.ts, articles.ts, localBusine
 lib/                    # utils, shared helpers — site.ts holds the canonical origin (https://www.merkursanat.com)
 public/
   images/                 # site imagery, logos, icons
+docs/
+  gorsel-kaynaklari.md    # source, license and edits for every image in public/images/
 ```
 
 SEO status, open decisions and next steps: `tasks/seo-summary.md`.
@@ -52,6 +54,7 @@ Update this section whenever the real structure changes — it should reflect re
 - `'use client'` only on components that actually need it (interactivity, future animation hooks, form state) — Server Components stay the default everywhere else
 - Content/data (e.g. course listings) lives in typed objects under `data/` — never hardcoded inline inside a component
 - Fonts and images are self-hosted (`next/font` or `public/`) — no external CDN/URL assets (Google Fonts `<link>`, remote textures, hotlinked images), since each one sends visitor IPs abroad (KVKK). Adding a new Material Symbols icon means re-downloading the subset in `app/fonts/` (see the comment in `app/layout.tsx`)
+- Every image in `public/images/` must have a row in `docs/gorsel-kaynaklari.md` (source link, photographer, license, edits). Only use Unsplash, Pexels, StockCake (CC0) or the academy's own photos — never Pinterest, Google Images or other sites, even after editing them with AI. Crop or blur brand logos, and avoid recognizable faces
 
 ## Privacy, Analytics & KVKK
 
