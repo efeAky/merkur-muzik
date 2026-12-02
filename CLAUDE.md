@@ -45,6 +45,18 @@ Update this section whenever the real structure changes — it should reflect re
 - Content/data (e.g. course listings) lives in typed objects under `data/` — never hardcoded inline inside a component
 - Fonts and images are self-hosted (`next/font` or `public/`) — no external CDN/URL assets (Google Fonts `<link>`, remote textures, hotlinked images), since each one sends visitor IPs abroad (KVKK). Adding a new Material Symbols icon means re-downloading the subset in `app/fonts/` (see the comment in `app/layout.tsx`)
 
+## Privacy, Analytics & KVKK
+
+Decision (2026-12-02): the site has **no analytics, tracking or cookies**, and that is intentional.
+
+- Do not add Google Analytics, Google Tag Manager, Vercel Analytics/Speed Insights, Meta Pixel or similar. They send every visitor's IP and a cookie ID to servers abroad (KVKK md. 9). Google's data processing terms have no Türkiye standard contract, so there is no practical legal basis for that transfer.
+- The same applies to third-party embeds that load in the visitor's browser (YouTube, Google Maps iframe, Instagram widget). Use plain links instead, as the Contact section does.
+- Traffic is measured with **Google Search Console** only (`metadata.verification` in `app/layout.tsx`, which renders the `google-site-verification` meta tag; added in PR #11). It needs no code on the page and collects nothing from visitors. Keep that tag when changing hosting.
+- If the academy ever asks for analytics, agree on it with them first. Prefer cookieless analytics hosted on the same Turkey-located server. Only if third-party cookies are truly needed:
+  1. Finish and enable `components/CookieConsentBanner.tsx`. Its accept/reject handlers are still TODOs. The script must not load before "Kabul Et", and "Reddet" must be as easy as accepting.
+  2. Update `components/legal/PrivacyPolicyContent.tsx` (it says no cookies are used) and `components/legal/KvkkContent.tsx` §3 (recipients and transfers abroad).
+  3. Sort out the cross-border transfer basis (KVKK md. 9) before going live.
+
 ## Responsiveness
 
 - Mobile-first: base Tailwind classes target small screens, `sm:` / `md:` / `lg:` breakpoints layer up from there
